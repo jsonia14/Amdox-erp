@@ -1,11 +1,11 @@
 const mongoose = require('mongoose');
-const { MongoMemoryServer } = require('mongodb-memory-server');
 
 const connectDB = async () => {
   try {
     let dbUrl = process.env.MONGO_URI;
 
     if (process.env.NODE_ENV === 'development') {
+      const { MongoMemoryServer } = require('mongodb-memory-server');
       const mongod = await MongoMemoryServer.create();
       dbUrl = mongod.getUri();
       console.log('Using In-Memory MongoDB');
